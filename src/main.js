@@ -3,7 +3,7 @@ const viewer = $('#rose-viewer');
 const dialog = $('dialog');
 const note = $('#note');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const notes = [note.textContent, 'كان نفسي أديهالك بإيدي.', 'ضحكتي؟ طب كده أنا اتبسطت.', 'بحبّك يا منّة.'];
+const notes = [note.textContent, 'كان نفسي أديهالك بإيدي.', 'أيوه هي الضحكة دي بقى!', 'بحبك يا منة'];
 let index = 0;
 let rose;
 let lastTap = -Infinity;
@@ -42,7 +42,7 @@ function fallback() {
   rose?.dispose();
   rose = null;
   viewer.querySelector('canvas')?.remove();
-  viewer.setAttribute('aria-label','المسي الوردة عشان تقري كلمة مني');
+  viewer.setAttribute('aria-label','دوسي على الوردة عشان تشوفي كاتبلك إيه');
 }
 
 async function startRose() {
@@ -71,7 +71,7 @@ const zoom = $('#expand');
 zoom.onclick = () => {
   const expanded = $('main').classList.toggle('zoom');
   zoom.setAttribute('aria-pressed', expanded);
-  zoom.title = expanded ? 'تصغير الوردة' : 'تكبير الوردة';
+  zoom.title = expanded ? 'صغري الوردة' : 'كبري الوردة';
   zoom.setAttribute('aria-label', zoom.title);
 };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('main.zoom')) zoom.click(); });
